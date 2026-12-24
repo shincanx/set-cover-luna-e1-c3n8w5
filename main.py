@@ -306,7 +306,8 @@ def solve_batch(data):
 
 def main():
     input_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.environ.setdefault("MAKEFUN_OUTPUT_DIR", "/output")
+    output_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
     names = []
     if os.path.isdir(input_dir):
         names = [name for name in os.listdir(input_dir)
@@ -319,7 +320,8 @@ def main():
                 data = handle.read()
             result = solve_batch(data)
             out_name = name[:-3] + ".out"
-            with open(os.path.join(output_dir, out_name), "wb") as handle:
+            with open(os.environ["MAKEFUN_OUTPUT_DIR"] + "/" + out_name,
+                      "wb") as handle:
                 handle.write(result)
     else:
         sys.stdout.buffer.write(solve_batch(sys.stdin.buffer.read()))
